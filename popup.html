@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 280px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #1a1a2e;
+      color: #e0e0e0;
+      padding: 16px;
+    }
+    h1 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #7eb8f7;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+    .hint {
+      font-size: 11px;
+      color: #888;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    button:hover { opacity: 0.85; }
+    #convertBtn {
+      background: #7eb8f7;
+      color: #0d0d1a;
+      margin-bottom: 8px;
+    }
+    #status {
+      font-size: 12px;
+      text-align: center;
+      min-height: 18px;
+      color: #7eb8f7;
+      margin-top: 8px;
+    }
+    #status.error { color: #f77; }
+    #preview {
+      margin-top: 12px;
+      background: #0d0d1a;
+      border-radius: 6px;
+      padding: 10px;
+      font-size: 11px;
+      color: #aaa;
+      max-height: 200px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>📋 Markdown Converter</h1>
+  <p class="hint">テキストを選択してからボタンを押すと選択範囲を変換。<br>未選択の場合はページ全体を変換します。</p>
+  <button id="convertBtn">Markdownに変換してコピー</button>
+  <div id="status"></div>
+  <pre id="preview"></pre>
+  <script src="popup.js"></script>
+</body>
+</html>
